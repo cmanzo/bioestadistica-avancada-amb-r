@@ -43,6 +43,7 @@ $$ z = w_0  + w_1x_1 + w_2 x_2 + \dots + w_p x_p $$
 on $w_0$ és el biaix (*bias*) i $w_i$ són els pesos (*weights*). Aquesta combinació pondera cada entrada segons la “força” que té en l’activació de la neurona. Pesos i biaix es poden combinar en un vector:
 $$ \boldsymbol{w} = ( w_0, w_1, \dots, w_p ) $$
 
+Una manera senzilla de pensar en aquesta combinació lineal és imaginar un tribunal d'experts que avalua un treball: cada expert hi posa una nota ($x_i$), però no tots pesen igual — un expert amb més experiència en el tema concret té un pes més alt ($w_i$). La puntuació combinada $z$ és la suma d'aquestes notes ponderades, més un terme $w_0$ que reflecteix la "duresa" general del tribunal, independentment de qui avaluï. Aquesta puntuació combinada encara no és una decisió d'aprovat/suspès: és la funció d'activació la que la converteix en una **probabilitat d'aprovar**, de manera suau — un tribunal clarament favorable dona una probabilitat propera a 1, un de clarament desfavorable una probabilitat propera a 0, i un tribunal dividit una probabilitat intermèdia.
 
 Aquest valor passa per una **funció d'activació** que introdueix **no linealitat**.  
 Per a classificació binària, la més habitual és la sigmoide:
@@ -114,6 +115,8 @@ str(df)
 ```
 A partir d’aquestes dades, volem ajustar un model que ens permeti fer prediccions. En el llenguatge de *machine learning*, direm que volem **entrenar** la neurona.
 
+Tornant a l'analogia del tribunal d'experts: entrenar la neurona equival a resoldre el **problema invers**. No sabem *a priori* quant s'ha de confiar en cada expert, però disposem de casos passats —estudiants el resultat final dels quals (aprovat o suspès) ja coneixem amb certesa. Aquest conjunt de casos amb resultat conegut és el nostre **conjunt d'entrenament**, i entrenar la neurona consisteix precisament a buscar, per a cada expert, el pes que faci que les prediccions del panell s'ajustin tan bé com sigui possible a aquests resultats reals.
+
 Això correspon a trobar els pesos que millor resolguin la tasca de classificació amb les nostres dades. A aquest conjunt de dades li direm **conjunt d’entrenament** (*training dataset*).
 
 Per continuar, és útil convertir el dataframe en una matriu i separar els predictors de la resposta:
@@ -169,6 +172,8 @@ Aquesta idea es pot formalitzar amb la següent regla d’actualització:
 $$ w \leftarrow  w - \eta \,\operatorname{error} \, x $$
 
 on $\eta$ és el *learning rate*, que controla com de ràpid modifiquem els pesos en funció de l’error. La seva elecció és crucial per garantir la convergència de l’entrenament.
+
+Tornant un cop més al tribunal d'experts: si per a un estudiant concret el panell li assigna una probabilitat d'aprovar massa alta respecte al resultat real (l'estudiant va suspendre), els experts que li havien posat una nota alta estan sobrevalorant aquest cas — se'ls corregeix el pes a la baixa, i proporcionalment a la nota que li havien donat: un expert que havia posat un 9 es corregeix més que un que havia posat un 6. És per això que la regla d'actualització multiplica l'error per $x$: no només cal saber *en quina direcció* equivocar-se, sinó *quant* ha contribuït cada expert a l'error concret d'aquest cas.
 
 :::: {.content-visible when-format="html"}
 ::: {.callout-note}
