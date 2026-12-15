@@ -161,7 +161,8 @@ que indica com s’allunya la predicció del valor observat. Si la predicció co
 
 Per ajustar el model, hem de modificar els pesos de manera que l’error sigui mínim (idealment, zero) sobre totes les dades. Però, com podem actualitzar els pesos de forma sistemàtica?
 
-Si hi pensem, l’error ens indica en quina direcció els hem de modificar:\
+Si hi pensem, l’error ens indica en quina direcció els hem de modificar:
+
 - Si l’error és positiu ($\hat{y}>y$), la neurona està “massa activada”:
 $\rightarrow$ cal reduir els pesos.
 
@@ -347,7 +348,7 @@ Els arguments més importants de la funció `neuralnet()` són:\
 - `act.fct`: la funció d’activació de les neurones internes i (si toca) de la neurona de sortida;
 - `linear.output`: si és `FALSE`, la neurona de sortida també aplica la funció d’activació (ideal per classificació binària amb activació sigmoidal).
 
-## Una primera xarxa: una sola neurona
+## Una primera xarxa
 
 Normalitzem les dades en el dataframe:
 ```{r}
